@@ -15,10 +15,10 @@ public class TiposdeCombustivelService {
 
     private final TipoDeCombustivelRepository repository;
 
-    public void criar (TiposDeCombustivel tiposDeCombustivel){
+    public void criar(TiposDeCombustivel tiposDeCombustivel) {
+        tiposDeCombustivel.setId(null);
         repository.save(tiposDeCombustivel);
     }
-
 
     public TiposDeCombustivel buscarTiposDeCombustivelPorId(Integer id){
        return repository.findById(id).orElseThrow
