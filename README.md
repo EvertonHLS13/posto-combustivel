@@ -4,14 +4,17 @@ API REST para gerenciar um posto de combustível: cadastro de tipos de combustí
 
 ## Sobre o desafio
 
-Projeto desenvolvido por Everton Holanda Lourenço da Silva como desafio Java Jr. Nesta versão, os controllers trabalham diretamente com as entidades, sem DTOs.
+Desafio **Java Jr** desenvolvido por **Everton Holanda Lourenço da Silva**.
+
+O projeto **não utiliza DTOs**: os controllers recebem e retornam diretamente as entidades.
 
 ## Funcionalidades
 
 - Gerenciamento de tipos de combustível e preço por litro
 - Gerenciamento de bombas, cada uma vinculada a um tipo de combustível
-- Registro de abastecimentos com cálculo do valor total (`preço por litro × litros`)
-- Consulta dos abastecimentos realizados
+- Registro de abastecimentos
+- Cálculo automático do valor total (`preço por litro × litros`)
+- Consulta do histórico de abastecimentos
 - Documentação interativa com Swagger UI
 
 ## Tecnologias
@@ -31,8 +34,8 @@ com.javanauta.posto_combustivel
 ├── controller        # Endpoints REST
 ├── service           # Regras de negócio
 └── infrastructure
-    ├── entities      # Entidades JPA
-    └── repository    # Repositórios Spring Data
+    ├── entities      # Abastecimento, BombasDeCombustivel, TiposDeCombustivel
+    └── repository    # Repositórios Spring Data JPA
 ```
 
 ## Como executar
@@ -45,6 +48,8 @@ cd posto-combustivel
 ./mvnw spring-boot:run
 ```
 
+A aplicação sobe em `http://localhost:8080`.
+
 | Recurso | Endereço |
 |---|---|
 | Swagger UI | http://localhost:8080/swagger-ui.html |
@@ -55,29 +60,57 @@ Acesso ao H2: URL `jdbc:h2:file:./data/posto_combustivel_db`, usuário `sa`, sen
 
 ## Como usar
 
-No Swagger UI, siga esta ordem:
+No Swagger UI, onde estão todos os endpoints, siga esta ordem:
 
-1. Cadastre um tipo de combustível:
-
-```json
-{ "nome": "Diesel", "precoPorLitro": 8.00 }
-```
-
-2. Cadastre uma bomba (`POST /bombasDeCombustivel`):
+### 1. Cadastrar um tipo de combustível
 
 ```json
-{ "nome": "Bomba um", "tiposDeCombustivel": { "id": 1 } }
+{
+  "nome": "Diesel",
+  "precoPorLitro": 8.00
+}
 ```
 
-3. Registre um abastecimento, informando a bomba e os litros.
+### 2. Cadastrar uma bomba
 
-4. Consulte o histórico em `GET /abastecimento`.
+`POST /bombasDeCombustivel`
+
+```json
+{
+  "nome": "Bomba um",
+  "tiposDeCombustivel": { "id": 1 }
+}
+```
+
+### 3. Registrar um abastecimento
+
+Informe a bomba e a quantidade de litros.
+
+### 4. Consultar os abastecimentos
+
+`GET /abastecimento`
+
+```json
+[
+  {
+    "id": 1,
+    "bombasDeCombustivel": {
+      "id": 1,
+      "nome": "Bomba um",
+      "tiposDeCombustivel": { "id": 1, "nome": "Diesel", "precoPorLitro": 8.00 }
+    },
+    "dataAbastecimento": "2026-12-29",
+    "valorTotal": 400.00,
+    "quantidadedeLitros": 50
+  }
+]
+```
 
 ## Próximos passos
 
-- DTOs de entrada e saída
-- Validação de dados e tratamento global de erros
-- Litros fracionados com `BigDecimal`
+- Validação de dados
+- Tratamento global de erros
+- Suporte a litros fracionados com `BigDecimal`
 - Testes unitários e de integração
 
 ## Autor
