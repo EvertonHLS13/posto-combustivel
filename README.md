@@ -1,4 +1,4 @@
-# ⛽ Posto de Combustível API
+#  Posto de Combustível API
 
 API REST para gerenciar um posto de combustível: cadastro de tipos de combustível, bombas e registro de abastecimentos.
 
