@@ -2,6 +2,10 @@
 
 API REST para gerenciar um posto de combustível: cadastro de tipos de combustível, bombas e registro de abastecimentos.
 
+## Sobre o desafio
+
+Projeto desenvolvido por Everton Holanda Lourenço da Silva como desafio Java Jr. Nesta versão, os controllers trabalham diretamente com as entidades, sem DTOs.
+
 ## Funcionalidades
 
 - Gerenciamento de tipos de combustível e preço por litro
@@ -78,4 +82,4 @@ No Swagger UI, siga esta ordem:
 
 ## Autor
 
-**Everton Holanda** - [github.com/EvertonHLS13](https://github.com/EvertonHLS13)
+**Everton Holanda Lourenço da Silva** - [github.com/EvertonHLS13](https://github.com/EvertonHLS13)
